@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Blasphemous.QualityOfCvstodia/Blasphemous.QualityOfCvstodia.csproj" />
+  <Project Path="Blasphemous.QualityOfCvstodia.Tests/Blasphemous.QualityOfCvstodia.Tests.csproj" />
+  <Project Path="Blasphemous.QualityOfCvstodia.TestMod/Blasphemous.QualityOfCvstodia.TestMod.csproj" />
+</Solution>

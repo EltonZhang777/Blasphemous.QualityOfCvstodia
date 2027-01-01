@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <TargetProjectPath>..\Blasphemous.AssetAccessor\Blasphemous.AssetAccessor.csproj</TargetProjectPath>
+    <TargetProjectPath>..\Blasphemous.QualityOfCvstodia\Blasphemous.QualityOfCvstodia.csproj</TargetProjectPath>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="$(TargetProjectPath)" />

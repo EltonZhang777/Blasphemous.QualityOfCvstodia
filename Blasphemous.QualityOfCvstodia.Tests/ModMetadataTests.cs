@@ -3,34 +3,34 @@ using System.IO;
 using System.Reflection;
 using Xunit;
 
-namespace Blasphemous.AssetAccessor.Tests;
+namespace Blasphemous.QualityOfCvstodia.Tests;
 
 public sealed class ModMetadataTests
 {
-    private static readonly Assembly ModAssembly = typeof(Blasphemous.AssetAccessor.AssetAccessor).Assembly;
+    private static readonly Assembly ModAssembly = typeof(Blasphemous.QualityOfCvstodia.QualityOfCvstodia).Assembly;
 
     [Fact]
     public void ModMetadataMatchesGeneratedIdentity()
     {
-        Assert.Equal("AssetAccessor", ModAssembly.GetName().Name);
+        Assert.Equal("QualityOfCvstodia", ModAssembly.GetName().Name);
 
-        System.Type modType = ModAssembly.GetType("Blasphemous.AssetAccessor.AssetAccessor", true)!;
-        Assert.Equal("Blasphemous.AssetAccessor", modType.Namespace);
+        System.Type modType = ModAssembly.GetType("Blasphemous.QualityOfCvstodia.QualityOfCvstodia", true)!;
+        Assert.Equal("Blasphemous.QualityOfCvstodia", modType.Namespace);
         Assert.True(modType.IsPublic);
         Assert.Equal("Blasphemous.ModdingAPI.BlasMod", modType.BaseType!.FullName);
 
-        System.Type modInfoType = ModAssembly.GetType("Blasphemous.AssetAccessor.ModInfo", true)!;
-        Assert.Equal("Blasphemous.AssetAccessor", GetConstant(modInfoType, "MOD_ID"));
-        Assert.Equal("Asset Accessor", GetConstant(modInfoType, "MOD_NAME"));
+        System.Type modInfoType = ModAssembly.GetType("Blasphemous.QualityOfCvstodia.ModInfo", true)!;
+        Assert.Equal("Blasphemous.QualityOfCvstodia", GetConstant(modInfoType, "MOD_ID"));
+        Assert.Equal("Quality of Cvstodia", GetConstant(modInfoType, "MOD_NAME"));
         Assert.Equal("NewbieElton", GetConstant(modInfoType, "MOD_AUTHOR"));
         Assert.False(string.IsNullOrWhiteSpace(GetConstant(modInfoType, "MOD_VERSION")));
-        Assert.Equal("AssetAccessor.dll", Path.GetFileName(ModAssembly.Location));
+        Assert.Equal("QualityOfCvstodia.dll", Path.GetFileName(ModAssembly.Location));
     }
 
     [Fact]
     public void PublicModTypeKeepsExpectedEntryContract()
     {
-        System.Type modType = typeof(Blasphemous.AssetAccessor.AssetAccessor);
+        System.Type modType = typeof(Blasphemous.QualityOfCvstodia.QualityOfCvstodia);
         Assert.Equal("Blasphemous.ModdingAPI.BlasMod", modType.BaseType!.FullName);
         Assert.NotNull(modType.GetConstructor(BindingFlags.Instance | BindingFlags.NonPublic, null, System.Type.EmptyTypes, null));
     }
@@ -38,13 +38,13 @@ public sealed class ModMetadataTests
     [Fact]
     public void BepInExMetadataMatchesIdentityAndModdingApiVersion()
     {
-        System.Type pluginType = ModAssembly.GetType("Blasphemous.AssetAccessor.Main", true)!;
+        System.Type pluginType = ModAssembly.GetType("Blasphemous.QualityOfCvstodia.Main", true)!;
         IList<CustomAttributeData> attributes = pluginType.GetCustomAttributesData();
 
         CustomAttributeData plugin = FindAttribute(attributes, "BepInEx.BepInPlugin");
-        Assert.Equal("Blasphemous.AssetAccessor", (string)plugin.ConstructorArguments[0].Value!);
-        Assert.Equal("Asset Accessor", (string)plugin.ConstructorArguments[1].Value!);
-        System.Type modInfoType = ModAssembly.GetType("Blasphemous.AssetAccessor.ModInfo", true)!;
+        Assert.Equal("Blasphemous.QualityOfCvstodia", (string)plugin.ConstructorArguments[0].Value!);
+        Assert.Equal("Quality of Cvstodia", (string)plugin.ConstructorArguments[1].Value!);
+        System.Type modInfoType = ModAssembly.GetType("Blasphemous.QualityOfCvstodia.ModInfo", true)!;
         string generatedVersion = GetConstant(modInfoType, "MOD_VERSION");
         Assert.False(string.IsNullOrWhiteSpace(generatedVersion));
         Assert.Equal(generatedVersion, (string)plugin.ConstructorArguments[2].Value!);

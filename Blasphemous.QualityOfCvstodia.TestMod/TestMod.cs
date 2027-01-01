@@ -1,6 +1,6 @@
 using Blasphemous.ModdingAPI;
 
-namespace Blasphemous.AssetAccessor.TestMod;
+namespace Blasphemous.QualityOfCvstodia.TestMod;
 
 internal sealed class TestMod : BlasMod
 {

@@ -1,6 +1,6 @@
 using BepInEx;
 
-namespace Blasphemous.AssetAccessor.TestMod;
+namespace Blasphemous.QualityOfCvstodia.TestMod;
 
 [BepInPlugin(ModInfo.ModId, ModInfo.ModName, ModInfo.ModVersion)]
 [BepInDependency("Blasphemous.ModdingAPI", "3.0.1")]

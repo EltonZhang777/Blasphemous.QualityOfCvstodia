@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Blasphemous.AssetAccessor\Blasphemous.AssetAccessor.csproj" />
+    <ProjectReference Include="..\Blasphemous.QualityOfCvstodia\Blasphemous.QualityOfCvstodia.csproj" />
   </ItemGroup>
 
 </Project>

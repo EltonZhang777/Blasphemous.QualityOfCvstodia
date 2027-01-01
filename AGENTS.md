@@ -1,12 +1,12 @@
-# Blasphemous.AssetAccessor
+# Blasphemous.QualityOfCvstodia
 
 This repository is a Blasphemous 1 Mod. This file owns agent boundaries, and [README.md](README.md) is the single authority for complete commands and workflow conditions.
 
 ## Repository boundary
 
-- [Blasphemous.AssetAccessor/Blasphemous.AssetAccessor.csproj](Blasphemous.AssetAccessor/Blasphemous.AssetAccessor.csproj) is the `net35` Mod entry assembly and keeps the public `Blasphemous.AssetAccessor.AssetAccessor` entry type.
-- [Blasphemous.AssetAccessor.Tests](Blasphemous.AssetAccessor.Tests/Blasphemous.AssetAccessor.Tests.csproj) is the adjacent `net48` xUnit project and must stay non-packable.
-- [Blasphemous.AssetAccessor.TestMod](Blasphemous.AssetAccessor.TestMod/Blasphemous.AssetAccessor.TestMod.csproj) is the independent `net35` Verification Mod and must stay outside the main Mod Package.
+- [Blasphemous.QualityOfCvstodia/Blasphemous.QualityOfCvstodia.csproj](Blasphemous.QualityOfCvstodia/Blasphemous.QualityOfCvstodia.csproj) is the `net35` Mod entry assembly and keeps the public `Blasphemous.QualityOfCvstodia.QualityOfCvstodia` entry type.
+- [Blasphemous.QualityOfCvstodia.Tests](Blasphemous.QualityOfCvstodia.Tests/Blasphemous.QualityOfCvstodia.Tests.csproj) is the adjacent `net48` xUnit project and must stay non-packable.
+- [Blasphemous.QualityOfCvstodia.TestMod](Blasphemous.QualityOfCvstodia.TestMod/Blasphemous.QualityOfCvstodia.TestMod.csproj) is the independent `net35` Verification Mod and must stay outside the main Mod Package.
 - `resources/` at the repository root contains the files placed in the Mod Package; it is optional.
 - [PackageMod.targets](PackageMod.targets) owns package construction.
 - Change packaging, release workflows, or CI triggers only when the task explicitly includes that scope.

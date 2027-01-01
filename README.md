@@ -1,6 +1,6 @@
-# Asset Accessor
+# Quality of Cvstodia
 
-`Asset Accessor` is a Blasphemous 1 Mod built with ModdingAPI. It can read/write in-game assets without decompiling/repacking. The Mod keeps the existing `Blasphemous.AssetAccessor.AssetAccessor` entry type, derives from `BlasMod`, and uses the existing `OnInitialize` hook. The repository is organized around the root `Blasphemous.AssetAccessor.slnx` solution, which builds the nested Mod project, a `net48` xUnit Automated Test Project, and a separate `net35` Verification Mod.
+`Quality of Cvstodia` is a Blasphemous 1 Mod built with ModdingAPI. It can read/write in-game assets without decompiling/repacking. The Mod keeps the existing `Blasphemous.QualityOfCvstodia.QualityOfCvstodia` entry type, derives from `BlasMod`, and uses the existing `OnInitialize` hook. The repository is organized around the root `Blasphemous.QualityOfCvstodia.slnx` solution, which builds the nested Mod project, a `net48` xUnit Automated Test Project, and a separate `net35` Verification Mod.
 
 ## Requirements
 
@@ -31,14 +31,14 @@ These requirements apply only to manual in-game testing. The Automated Test Proj
 Run these commands from the repository root in order:
 
 ```powershell
-dotnet restore Blasphemous.AssetAccessor.slnx
-dotnet build Blasphemous.AssetAccessor.slnx --no-restore
-dotnet test Blasphemous.AssetAccessor.slnx --no-build
+dotnet restore Blasphemous.QualityOfCvstodia.slnx
+dotnet build Blasphemous.QualityOfCvstodia.slnx --no-restore
+dotnet test Blasphemous.QualityOfCvstodia.slnx --no-build
 ```
 
-The main Mod project is `Blasphemous.AssetAccessor/Blasphemous.AssetAccessor.csproj`. It targets `net35`, produces `AssetAccessor.dll`, and uses `Blasphemous.ModdingAPI` `3.0.1` with `Blasphemous.GameLibs` `4.0.67`.
+The main Mod project is `Blasphemous.QualityOfCvstodia/Blasphemous.QualityOfCvstodia.csproj`. It targets `net35`, produces `QualityOfCvstodia.dll`, and uses `Blasphemous.ModdingAPI` `3.0.1` with `Blasphemous.GameLibs` `4.0.67`.
 
-The Automated Test Project is `Blasphemous.AssetAccessor.Tests/Blasphemous.AssetAccessor.Tests.csproj`, a `net48` xUnit project that references the real `net35` Mod assembly. It verifies the assembly and generated Mod metadata, the public entry type, and the BepInEx dependency version without starting the game.
+The Automated Test Project is `Blasphemous.QualityOfCvstodia.Tests/Blasphemous.QualityOfCvstodia.Tests.csproj`, a `net48` xUnit project that references the real `net35` Mod assembly. It verifies the assembly and generated Mod metadata, the public entry type, and the BepInEx dependency version without starting the game.
 
 The formatting helper changes tracked source files, so review and commit any resulting changes deliberately:
 
@@ -51,8 +51,8 @@ It detects the root `.sln` or `.slnx` solution before applying whitespace and st
 CI formatting verification is read-only validation and fails when it would change files. Run these commands after restore:
 
 ```powershell
-dotnet format whitespace Blasphemous.AssetAccessor.slnx --no-restore --verify-no-changes
-dotnet format style Blasphemous.AssetAccessor.slnx --no-restore --severity warn --verify-no-changes
+dotnet format whitespace Blasphemous.QualityOfCvstodia.slnx --no-restore --verify-no-changes
+dotnet format style Blasphemous.QualityOfCvstodia.slnx --no-restore --severity warn --verify-no-changes
 ```
 
 ## Development deployment
@@ -60,26 +60,26 @@ dotnet format style Blasphemous.AssetAccessor.slnx --no-restore --severity warn 
 Development deployment is opt-in and is disabled by default. To copy the Mod into an existing game Modding folder, provide both deployment properties and quote the folder path:
 
 ```powershell
-dotnet build Blasphemous.AssetAccessor.slnx -p:DeployToGame=true -p:DevFolder="C:\path\to\Blasphemous\Modding"
+dotnet build Blasphemous.QualityOfCvstodia.slnx -p:DeployToGame=true -p:DevFolder="C:\path\to\Blasphemous\Modding"
 ```
 
 The target Modding folder must already exist. Files are copied only when deployment is enabled, a path is provided, and the target folder exists; otherwise the build can succeed without copying anything. A default build does not touch the game directory.
 
-After the build, visually confirm that `plugins/AssetAccessor.dll` and the expected resources are present under the target folder. A successful command does not by itself prove that deployment copied the current artifacts.
+After the build, visually confirm that `plugins/QualityOfCvstodia.dll` and the expected resources are present under the target folder. A successful command does not by itself prove that deployment copied the current artifacts.
 
 ## Resources and Mod Package
 
 Place resources for the Mod under `resources/` at the repository root; every file under `resources/` is packaged with its path relative to that directory, including `.gitkeep` when `resources/` is otherwise empty. This migration does not add a `resources/` directory or `.gitkeep`.
 
-A build of the main solution creates the Mod Package at `publish/AssetAccessor.zip` and also exports the same contents to `publish/AssetAccessor/`. The package contains `plugins/AssetAccessor.dll` as the Mod entry assembly and the resource files with their relative directory layout preserved. Automated Test Project outputs, Verification Mod outputs, and dependency DLLs are not included.
+A build of the main solution creates the Mod Package at `publish/QualityOfCvstodia.zip` and also exports the same contents to `publish/QualityOfCvstodia/`. The package contains `plugins/QualityOfCvstodia.dll` as the Mod entry assembly and the resource files with their relative directory layout preserved. Automated Test Project outputs, Verification Mod outputs, and dependency DLLs are not included.
 
-CI releases the same `publish/AssetAccessor.zip` package that the documented local build produces.
+CI releases the same `publish/QualityOfCvstodia.zip` package that the documented local build produces.
 
 ## Verification Mod
 
-`Blasphemous.AssetAccessor.TestMod/Blasphemous.AssetAccessor.TestMod.csproj` is a separate `net35` project with Mod ID `Blasphemous.AssetAccessor.TestMod`, title `Asset Accessor Test`, author `NewbieElton`, and version `0.1.0`. Building the main solution also creates its archive at `Blasphemous.AssetAccessor.TestMod/publish/Blasphemous.AssetAccessor.TestMod.zip`. That archive contains both `plugins/Blasphemous.AssetAccessor.TestMod.dll` and `plugins/AssetAccessor.dll`.
+`Blasphemous.QualityOfCvstodia.TestMod/Blasphemous.QualityOfCvstodia.TestMod.csproj` is a separate `net35` project with Mod ID `Blasphemous.QualityOfCvstodia.TestMod`, title `Quality of Cvstodia Test`, author `NewbieElton`, and version `0.1.0`. Building the main solution also creates its archive at `Blasphemous.QualityOfCvstodia.TestMod/publish/Blasphemous.QualityOfCvstodia.TestMod.zip`. That archive contains both `plugins/Blasphemous.QualityOfCvstodia.TestMod.dll` and `plugins/QualityOfCvstodia.dll`.
 
-To check in game, close Blasphemous, extract the Verification Mod archive into the game Modding folder, start the game, and look for `[Blasphemous.AssetAccessor.TestMod] STARTUP_READY` in the BepInEx output. This startup check is manual in-game verification; the Automated Test Project does not prove that the game loads, links, or runs either plugin.
+To check in game, close Blasphemous, extract the Verification Mod archive into the game Modding folder, start the game, and look for `[Blasphemous.QualityOfCvstodia.TestMod] STARTUP_READY` in the BepInEx output. This startup check is manual in-game verification; the Automated Test Project does not prove that the game loads, links, or runs either plugin.
 
 ## CI and releases
 

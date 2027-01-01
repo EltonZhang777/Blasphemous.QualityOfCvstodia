@@ -6,18 +6,18 @@
     <DeployToGame Condition="'$(DeployToGame)' == ''">false</DeployToGame>
     <DevFolder Condition="'$(DevFolder)' == ''"></DevFolder>
 
-    <Title>Asset Accessor</Title>
-    <Product>Asset Accessor</Product>
+    <Title>Quality of Cvstodia</Title>
+    <Product>Quality of Cvstodia</Product>
     <Authors>NewbieElton</Authors>
     <Company>NewbieElton</Company>
     <Description>A mod for Blasphemous 1</Description>
     <Version>0.1.0</Version>
 
-    <TargetName>AssetAccessor</TargetName>
+    <TargetName>QualityOfCvstodia</TargetName>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <DocumentationFile>bin\$(Configuration)\$(TargetName).xml</DocumentationFile>
-    <RepositoryUrl>https://github.com/EltonZhang777/Blasphemous.AssetAccessor</RepositoryUrl>
+    <RepositoryUrl>https://github.com/EltonZhang777/Blasphemous.QualityOfCvstodia</RepositoryUrl>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
 

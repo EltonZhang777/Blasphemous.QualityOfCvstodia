@@ -4,9 +4,9 @@ This repository contains one Blasphemous 1 Mod. `README.md` owns author workflow
 
 ## Route by repository layout
 
-- `Blasphemous.AssetAccessor/Blasphemous.AssetAccessor.csproj`, `Main.cs`, and `ModInfo.cs` define the Mod entry and identity.
-- `Blasphemous.AssetAccessor.Tests` contains the Automated Test Project and does not require the game.
-- `Blasphemous.AssetAccessor.TestMod` contains the independent Verification Mod for manual in-game startup checks.
+- `Blasphemous.QualityOfCvstodia/Blasphemous.QualityOfCvstodia.csproj`, `Main.cs`, and `ModInfo.cs` define the Mod entry and identity.
+- `Blasphemous.QualityOfCvstodia.Tests` contains the Automated Test Project and does not require the game.
+- `Blasphemous.QualityOfCvstodia.TestMod` contains the independent Verification Mod for manual in-game startup checks.
 - `resources/` at the repository root contains Mod resources packaged with the main plugin when present.
 - `PackageMod.targets` defines package construction in this layout.
 - `docs/agents/` owns issue operations and triage-label definitions.
