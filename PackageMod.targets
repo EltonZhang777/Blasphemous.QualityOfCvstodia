@@ -1,0 +1,25 @@
+<Project>
+  <Target Name="PackageMod" AfterTargets="PostBuildEvent">
+    <ItemGroup>
+      <PluginDll Include="$(TargetPath)" />
+      <Resources Include="$(MSBuildThisFileDirectory)resources\**\*.*" />
+    </ItemGroup>
+
+    <PropertyGroup>
+      <PublishFolder>$(MSBuildThisFileDirectory)publish</PublishFolder>
+      <ExportFolder>$(PublishFolder)\$(TargetName)</ExportFolder>
+    </PropertyGroup>
+
+    <MakeDir Directories="$(PublishFolder)" />
+    <RemoveDir Directories="$(ExportFolder)" />
+    <MakeDir Directories="$(ExportFolder)" />
+    <Copy SourceFiles="@(Resources)" DestinationFolder="$(ExportFolder)\%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(PluginDll)" DestinationFolder="$(ExportFolder)\plugins" SkipUnchangedFiles="true" />
+    <ZipDirectory SourceDirectory="$(ExportFolder)" DestinationFile="$(PublishFolder)\$(TargetName).zip" Overwrite="true" />
+
+    <Copy SourceFiles="@(Resources)" DestinationFolder="$(DevFolder)\%(RecursiveDir)" SkipUnchangedFiles="true"
+          Condition="'$(DeployToGame)' == 'true' and '$(DevFolder)' != '' and Exists('$(DevFolder)')" />
+    <Copy SourceFiles="@(PluginDll)" DestinationFolder="$(DevFolder)\plugins" SkipUnchangedFiles="true"
+          Condition="'$(DeployToGame)' == 'true' and '$(DevFolder)' != '' and Exists('$(DevFolder)')" />
+  </Target>
+</Project>

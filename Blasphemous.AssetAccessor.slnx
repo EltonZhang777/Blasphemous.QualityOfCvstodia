@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Blasphemous.AssetAccessor/Blasphemous.AssetAccessor.csproj" />
+  <Project Path="Blasphemous.AssetAccessor.Tests/Blasphemous.AssetAccessor.Tests.csproj" />
+  <Project Path="Blasphemous.AssetAccessor.TestMod/Blasphemous.AssetAccessor.TestMod.csproj" />
+</Solution>

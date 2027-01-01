@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <TargetProjectPath>..\Blasphemous.AssetAccessor\Blasphemous.AssetAccessor.csproj</TargetProjectPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(TargetProjectPath)" />
+  </ItemGroup>
+</Project>
