@@ -17,6 +17,7 @@ public class QualityOfCvstodia : BlasMod
     protected override void OnAllInitialized()
     {
         masterConfig = ConfigHandler.Load<MasterConfig>();
+        TizonaFreezeHarmonyAdapter.Install(masterConfig.FixTizonaFreeze);
     }
 
     protected override void OnDispose()
