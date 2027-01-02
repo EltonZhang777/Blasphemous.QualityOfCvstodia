@@ -11,12 +11,22 @@ public class QualityOfCvstodia : BlasMod
 
     protected override void OnInitialize()
     {
-        // Perform initialization here
+        InputHandler.RegisterDefaultKeybindings(PrieDieuKeybindings.CreateDefaults());
     }
 
     protected override void OnAllInitialized()
     {
         masterConfig = ConfigHandler.Load<MasterConfig>();
+        // InputHandler owns the effective binding; its normalized startup file supplies the same key's display name.
+        if (!PrieDieuKeybindings.TryReadRegisteredKeyName(FileHandler.ModdingFolder, Name, out string dedicatedKeyName))
+        {
+            ModLog.Warn("Dedicated Prie Dieu binding: could not read the registered keybinding; using W.", this);
+        }
+
+        EffectivePrieDieuBinding binding = new(
+            masterConfig.EnableDedicatedPrieDieuBinding,
+            dedicatedKeyName);
+        PrieDieuBindingRuntime.Initialize(InputHandler, binding);
     }
 
     protected override void OnDispose()

@@ -55,6 +55,30 @@ dotnet format whitespace Blasphemous.QualityOfCvstodia.slnx --no-restore --verif
 dotnet format style Blasphemous.QualityOfCvstodia.slnx --no-restore --severity warn --verify-no-changes
 ```
 
+## Dedicated Prie Dieu interaction
+
+The opt-in dedicated Prie Dieu binding is disabled by default, including for older configurations without the toggle. The Mod reads both settings once during startup from the existing ModdingAPI files and does not add a settings screen, runtime capture, watcher, or hot reload. Restart the game after editing either file. Normal shutdown can overwrite configuration edits made while the game is running.
+
+Enable the feature in `Modding/config/Quality of Cvstodia.cfg`:
+
+```json
+{
+  "EnableDedicatedPrieDieuBinding": true
+}
+```
+
+The dedicated key is registered through the existing custom-keybinding facility in `Modding/keybindings/Quality of Cvstodia.txt`. Its default entry is:
+
+```text
+PrieDieuInteract: W
+```
+
+Rebind it with a Unity `KeyCode` name such as `E`, `LeftShift`, or `Mouse0`. ModdingAPI creates and normalizes this file at startup; malformed recognized entries log an error and use the default, while unknown mappings are ignored.
+
+When the feature is off, general Interact activates both first-use and already-lit Prie Dieu shrines and all prompts remain vanilla. When it is on, only the dedicated keyboard or mouse key activates an eligible Prie Dieu; general Interact from keyboard or controller is rejected for shrines, while other interactables keep using general Interact and ignore the dedicated key. The shrine prompt shows the active dedicated binding even when a controller is active, using the native keyboard layout glyph when one exists and a readable key name otherwise. The binding is additive: overlapping the general Interact key, movement, or another action neither suppresses that action nor adds conflict rejection or warnings. Vanilla shrine eligibility guards and activation, saving, reuse, menu, and fast-travel behavior are preserved.
+
+The Automated Test Project verifies the effective-binding policy and keybinding reader without starting the game. Integration and prompt rendering still require manual in-game acceptance with Blasphemous 1, BepInEx, and Blasphemous ModdingAPI 3.0.1.
+
 ## Development deployment
 
 Development deployment is opt-in and is disabled by default. To copy the Mod into an existing game Modding folder, provide both deployment properties and quote the folder path:
